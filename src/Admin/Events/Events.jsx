@@ -1,11 +1,9 @@
 import {
   Box,
   Button,
-  Card,
   Grid,
   Modal,
   TextField,
-  Typography,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,9 +11,7 @@ import {
   createEventAction,
   getRestaurnatsEvents,
 } from "../../State/Customers/Restaurant/restaurant.action";
-import { useParams } from "react-router-dom";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
 import EventCard from "./EventCard";
@@ -41,7 +37,6 @@ const initialValues = {
 };
 
 const Events = () => {
-  const [image, setimage] = useState("");
   const dispatch = useDispatch();
   const { restaurant, auth } = useSelector((store) => store);
   const [openModal, setOpenModal] = useState(false);

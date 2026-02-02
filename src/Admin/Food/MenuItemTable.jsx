@@ -17,7 +17,7 @@ import {
 } from "@mui/material";
 
 import React, { useEffect } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -25,18 +25,15 @@ import {
   getMenuItemsByRestaurantId,
   updateMenuItemsAvailability,
 } from "../../State/Customers/Menu/menu.action";
-import { updateStockOfIngredient } from "../../State/Admin/Ingredients/Action";
 import HorizontalRuleIcon from "@mui/icons-material/HorizontalRule";
 import { categorizedIngredients } from "../../customers/util/CategorizeIngredients";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { Create, Remove } from "@mui/icons-material";
+import { Create } from "@mui/icons-material";
 
 const MenuItemTable = ({ isDashboard, name }) => {
-  const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { menu, ingredients, restaurant,auth } = useSelector((store) => store);
-  const { id } = useParams();
   const jwt=localStorage.getItem("jwt");
 
   useEffect(() => {
