@@ -1,0 +1,19 @@
+li{
+    list-style: none;
+}
+
+.logo{
+    font-family: 'Playball', cursive;
+    
+/* font-family: 'Playball', cursive; */
+/* font-family: 'Poppins', sans-serif; */
+}
+
+.navbar{
+    background: linear-gradient(90deg, #ff2d6f 0%, #e91e63 50%, #d81b60 100%);
+    box-shadow: 0 6px 18px rgba(216,27,96,0.25);
+}
+
+.navbar .logo{
+    color: #fff;
+}
