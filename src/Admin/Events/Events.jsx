@@ -84,7 +84,7 @@ const Events = () => {
         })
       );
     }
-  }, [restaurant.usersRestaurant]);
+  }, [restaurant.usersRestaurant, dispatch, auth, jwt]);
 
   return (
     <div>

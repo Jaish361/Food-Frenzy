@@ -53,7 +53,7 @@ const MenuItemTable = ({ isDashboard, name }) => {
       }
       
     
-  }, [ingredients.update,restaurant.usersRestaurant]);
+  }, [ingredients.update,restaurant.usersRestaurant, dispatch]);
 
   // console.log(
   //   "-------- ",

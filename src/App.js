@@ -9,7 +9,6 @@ import { getUser } from "./State/Authentication/Action";
 import { findCart } from "./State/Customers/Cart/cart.action";
 import {
   getAllRestaurantsAction,
-  getRestaurantById,
   getRestaurantByUserId,
 } from "./State/Customers/Restaurant/restaurant.action";
 
@@ -25,13 +24,13 @@ function App() {
       dispatch(findCart(jwt));
       dispatch(getAllRestaurantsAction(jwt));
     }
-  }, [auth.jwt]);
+  }, [auth.jwt, dispatch, jwt]);
 
   useEffect(() => {
-    if (auth.user?.role == "ROLE_RESTAURANT_OWNER") {
+    if (auth.user?.role === "ROLE_RESTAURANT_OWNER") {
       dispatch(getRestaurantByUserId(auth.jwt || jwt));
     }
-  }, [auth.user]);
+  }, [auth.user, auth.jwt, dispatch, jwt]);
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />

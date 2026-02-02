@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   Backdrop,
@@ -66,7 +66,7 @@ const Restaurant = () => {
       })
     );
     dispatch(getRestaurantsCategory({restaurantId:id,jwt}))
-  }, [id,foodType,foodCategory]);
+  }, [id,foodType,foodCategory, dispatch, jwt]);
 
   console.log("-----",{
     jwt: localStorage.getItem("jwt"),

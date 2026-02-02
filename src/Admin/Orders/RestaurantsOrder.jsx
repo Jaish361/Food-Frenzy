@@ -40,7 +40,7 @@ const RestaurantsOrder = () => {
         jwt: auth.jwt || jwt,
       })
     );
-  }, [auth.jwt, filterValue]);
+  }, [auth.jwt, filterValue, dispatch, restaurant.usersRestaurant?.id, jwt]);
 
   const handleFilter = (e, value) => {
     const searchParams = new URLSearchParams(location.search);

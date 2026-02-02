@@ -1,10 +1,9 @@
-import { Button, Chip, Divider, IconButton } from "@mui/material";
+import { Chip, IconButton } from "@mui/material";
 import React from "react";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  addItemToCart,
   removeCartItem,
   updateCartItem,
 } from "../../../State/Customers/Cart/cart.action";
@@ -14,7 +13,7 @@ const CartItemCard = ({ item }) => {
   const jwt=localStorage.getItem("jwt");
   const {auth}=useSelector(store=>store)
   const handleUpdateCartItem = (value) => {
-    if(value===-1 && item.quantity==1){
+    if(value===-1 && item.quantity===1){
       handleRemoveCartItem()
     }
     const data={ cartItemId: item.id, quantity: item.quantity + value }

@@ -1,4 +1,4 @@
-import { Button, Card, Divider, IconButton, Snackbar } from "@mui/material";
+import { Button, Card, Divider, Snackbar } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import AddressCard from "../../components/Address/AddressCard";
 import CartItemCard from "../../components/CartItem/CartItemCard";
@@ -57,7 +57,7 @@ const Cart = () => {
 
   useEffect(() => {
     dispatch(findCart(localStorage.getItem("jwt")));
-  }, []);
+  }, [dispatch]);
 
   const handleSubmit = (values, { resetForm }) => {
     const data = {
